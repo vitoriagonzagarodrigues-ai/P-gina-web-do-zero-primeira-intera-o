@@ -73,6 +73,12 @@ img {
     font-weight: bold;
 }
 
+.artigo-fonte {
+    font-style: italic;
+    font-size: 0.9em;
+    margin: 12px 0;
+}
+
 button {
     background-color: var(--botao-fundo);
     color: var(--botao-texto);
