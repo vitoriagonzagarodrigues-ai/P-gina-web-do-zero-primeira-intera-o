@@ -1,6 +1,43 @@
+/* Tema claro (padrão) */
+:root {
+    --fundo-pagina: #eef5fb;
+    --fundo-cabecalho: #183C63;
+    --texto-cabecalho: #FFFFFF;
+    --fundo-principal: #FFFFFF;
+    --texto-principal: #183C63;
+    --borda-artigo: #d7e4ef;
+    --botao-fundo: #183C63;
+    --botao-texto: #FFFFFF;
+}
+
+/* Tema escuro */
+[data-tema="escuro"] {
+    --fundo-pagina: #101827;
+    --fundo-cabecalho: #0b1e35;
+    --texto-cabecalho: #eaf2f8;
+    --fundo-principal: #1b2738;
+    --texto-principal: #eaf2f8;
+    --borda-artigo: #34445a;
+    --botao-fundo: #eaf2f8;
+    --botao-texto: #183C63;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--fundo-pagina);
+    color: var(--texto-principal);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 header {
-    background-color: #183C63;
-    color: #FFFFFF;
+    background-color: var(--fundo-cabecalho);
+    color: var(--texto-cabecalho);
     text-align: center;
     max-width: 800px;
     margin: 0 auto;
@@ -8,21 +45,65 @@ header {
 }
 
 main {
-    background-color: #FFFFFF;
-    color: #183C63;
+    background-color: var(--fundo-principal);
+    color: var(--texto-principal);
     max-width: 800px;
     margin: 0 auto;
     padding: 16px;
 }
-article{
+
+article {
     display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--borda-artigo);
 }
 
-img{
+article:last-child {
+    border-bottom: 0;
+}
+
+img {
     width: 80px;
     height: 80px;
+    object-fit: cover;
 }
 
 .artigo-autor {
     font-weight: bold;
+}
+
+button {
+    background-color: var(--botao-fundo);
+    color: var(--botao-texto);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+#botao-tema {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--texto-cabecalho);
+    border-radius: 50%;
+    background-color: var(--fundo-cabecalho);
+    color: var(--texto-cabecalho);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    font-size: 24px;
+}
+
+@media (max-width: 600px) {
+    article {
+        flex-direction: column;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
 }
