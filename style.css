@@ -27,6 +27,7 @@
 }
 
 body {
+    max-width: 100vw;
     min-height: 100vh;
     margin: 0;
     background-color: var(--fundo-pagina);
@@ -39,28 +40,28 @@ header {
     background-color: var(--fundo-cabecalho);
     color: var(--texto-cabecalho);
     text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
     padding: 16px;
 }
 
 main {
+    display: flex;
+    flex-wrap: wrap;
     background-color: var(--fundo-principal);
     color: var(--texto-principal);
-    max-width: 800px;
-    margin: 0 auto;
     padding: 16px;
 }
 
 article {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    border: 1px solid #183C63;
+    margin: 16px;
     gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--borda-artigo);
-}
-
-article:last-child {
-    border-bottom: 0;
+    padding: 16px;
+    flex: 1 1 25%;
 }
 
 img {
@@ -104,10 +105,6 @@ button {
 }
 
 @media (max-width: 600px) {
-    article {
-        flex-direction: column;
-    }
-
     img {
         width: 100%;
         height: auto;
